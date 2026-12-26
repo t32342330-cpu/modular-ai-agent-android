@@ -12,14 +12,14 @@ This is a small Android companion client for the existing Modular AI Agent serve
 
 ## Build an APK
 
-The GitHub Actions workflow builds a debug APK on pushes to `main` and on manual runs. The resulting `app-debug.apk` is available as the `modular-ai-agent-android-debug` artifact on the workflow run page for 30 days.
+The GitHub Actions workflow builds the release variant on pushes to `main` and on manual runs. It publishes the unsigned release APK and matching Android signing tools as the `modular-ai-agent-android-release-build` artifact for 30 days. The distributable APK must be signed with a private release key; never commit that key or its password.
 
 The build requires JDK 17, Gradle 8.9, Android SDK platform 35, and Android build tools 35.0.0. The workflow downloads these on its GitHub-hosted runner; no Android SDK is installed on the developer's machine by this repository.
 
 To build locally after installing those tools:
 
 ```sh
-gradle --no-daemon assembleDebug
+gradle --no-daemon assembleRelease
 ```
 
-The output is `app/build/outputs/apk/debug/app-debug.apk`.
+The unsigned output is `app/build/outputs/apk/release/app-release-unsigned.apk`.

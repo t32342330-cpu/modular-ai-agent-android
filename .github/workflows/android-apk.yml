@@ -23,11 +23,17 @@ jobs:
       - uses: android-actions/setup-android@v4
       - name: Install Android build platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Build debug APK
-        run: gradle --no-daemon assembleDebug
+      - name: Build unsigned release APK
+        run: gradle --no-daemon assembleRelease
+      - name: Bundle Android signing tools
+        run: |
+          cd "$ANDROID_HOME/build-tools"
+          zip -qr "$GITHUB_WORKSPACE/apksigner-tools.zip" "35.0.0"
       - uses: actions/upload-artifact@v4
         with:
-          name: modular-ai-agent-android-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: modular-ai-agent-android-release-build
+          path: |
+            app/build/outputs/apk/release/app-release-unsigned.apk
+            apksigner-tools.zip
           if-no-files-found: error
           retention-days: 30
